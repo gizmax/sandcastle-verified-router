@@ -33,6 +33,7 @@ class ShadowMixin:
     """Place before CostLatencyOptimizer in the MRO. Override observe to collect results."""
 
     shadow_command = None
+    shadow_policy: Policy | None = None
 
     def _enrich_pool(self, pool, stats):
         enriched = super()._enrich_pool(pool, stats)
@@ -57,6 +58,16 @@ class ShadowMixin:
                     _units(slo.quality_min, 10**6, ROUND_CEILING),
                     _units(slo.latency_max_seconds, 1000, ROUND_FLOOR),
                 )
+                if self.shadow_policy is not None:
+                    extra = self.shadow_policy
+                    policy = Policy(
+                        min(policy.max_cost_micros, extra.max_cost_micros),
+                        max(policy.min_quality_ppm, extra.min_quality_ppm),
+                        min(policy.max_latency_ms, extra.max_latency_ms),
+                        extra.regions,
+                        extra.sensitive,
+                        extra.blocked,
+                    )
                 options = [
                     Model(
                         m.id,

@@ -1,0 +1,1 @@
+Cost per request at most 0.05 USD. Quality at least 90%. Latency at most 3000 ms.

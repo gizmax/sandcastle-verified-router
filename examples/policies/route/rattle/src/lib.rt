@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn accept(cost: u64, quality: u64, latency: u64, best: u64, allowed: bool) -> bool
+    ensures { (result ≡ true) ↔ ((allowed ≡ true) × (cost ≤ 50000) × (900000 ≤ quality) × (latency ≤ 3000) × (cost < best)) }
+{
+    if !allowed { return false; }
+    if cost > 50000 { return false; }
+    if quality < 900000 { return false; }
+    if latency > 3000 { return false; }
+    cost < best
+}

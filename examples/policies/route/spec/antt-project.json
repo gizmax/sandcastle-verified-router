@@ -1,0 +1,1 @@
+{"name": "policycheck", "mounts": {"std": "/opt/rattle-src/antt/lib", "native": "/opt/rattle-src/antt/lib/native"}, "native-extensions": ["nat"]}

@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌, ◌≤◌
+from native.Bool use leb
+from std.Bool use Bool, true, not, ◌&&◌, ◌||◌
+from std.Logic use ◌↔◌
+from std.Path use ◌≡◌
+
+abbrev pub accept : ℕ → ℕ → Bool → Bool → Bool → Bool
+accept committed amount sensitive local approved = (leb (committed + amount) 50000) && ((not sensitive) || local) && ((leb amount 10000) || approved)
+
+pub correct : (committed amount : ℕ) (sensitive local approved : Bool) →
+    (accept committed amount sensitive local approved ≡ true) ↔ ((committed + amount ≤ 50000) × ((sensitive ≡ true) → local ≡ true) × ((10000 < amount) → approved ≡ true))
+correct committed amount sensitive local approved = grind_qf

@@ -1,0 +1,12 @@
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from native.Bool use leb, ltb
+from std.Bool use Bool, true, ◌&&◌
+from std.Logic use ◌↔◌
+from std.Path use ◌≡◌
+
+abbrev pub accept : ℕ → ℕ → ℕ → ℕ → Bool → Bool
+accept cost quality latency best allowed = allowed && (leb cost 50000) && (leb 900000 quality) && (leb latency 3000) && (ltb cost best)
+
+pub correct : (cost quality latency best : ℕ) (allowed : Bool) →
+    (accept cost quality latency best allowed ≡ true) ↔ ((allowed ≡ true) × (cost ≤ 50000) × (900000 ≤ quality) × (latency ≤ 3000) × (cost < best))
+correct cost quality latency best allowed = grind_qf

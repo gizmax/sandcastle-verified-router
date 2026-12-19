@@ -1,0 +1,1 @@
+Cena za požadavek nejvýše 0,05 USD. Kvalita nejméně 90 %. Latence nejvýše 3 s.

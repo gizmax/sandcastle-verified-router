@@ -1,0 +1,32 @@
+{
+  "currency": "USD",
+  "kind": "candidate",
+  "max_cost_micros": 50000,
+  "max_latency_ms": 3000,
+  "min_quality_ppm": 900000,
+  "ties": "first"
+}
+src/Lib.antt: 2 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `policycheck`: 1 module(s), 2 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 19 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 2 declaration(s) admitted, 0 not, in 2.39 s
+{
+  "approval_above_eur_cents": 10000,
+  "kind": "monthly_spend",
+  "monthly_eur_cents": 50000,
+  "scope": "one agent and month, including outstanding reservations",
+  "sensitive_region": "EU"
+}
+src/Lib.antt: 2 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `policycheck`: 1 module(s), 2 declaration(s) admitted, 0 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 19 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 2 declaration(s) admitted, 0 not, in 2.06 s
+src/Lib.antt:12:45: NoProofFound: in `correct`: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `cost ≤ 50000`, at `cost` = `50001`, `quality` = `900000`, `best` = `50002`, `allowed` = `true`, `compare cost 50001` = `eq`, `leb cost 50001` = `true`, `allowed && leb cost 50001` = `true`, `leb 900000 quality` = `true`, `allowed && leb cost 50001 && leb 900000 quality` = `true`, `leb latency 3000` = `true`,
+    `allowed && leb cost 50001 && leb 900000 quality && leb latency 3000`
+  = `true`, `ltb cost best` = `true`, and 2 more terms
+  (to paste this, add: from Prim.Native.Nat use compare, eq)
+src/Lib.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `policycheck`: 1 module(s) (1 with errors), 1 declaration(s) admitted, 1 not, with 10 module(s) of its dependencies (10 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 17 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 1 declaration(s) admitted, 1 not, in 2.35 s
+src/Lib.antt:12:45: NoProofFound: in `correct`: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+src/Lib.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes
+Negative control passed

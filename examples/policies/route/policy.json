@@ -1,0 +1,8 @@
+{
+  "currency": "USD",
+  "kind": "candidate",
+  "max_cost_micros": 50000,
+  "max_latency_ms": 3000,
+  "min_quality_ppm": 900000,
+  "ties": "first"
+}

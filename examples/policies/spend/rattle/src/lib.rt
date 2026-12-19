@@ -1,0 +1,11 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn accept(committed: u64, amount: u64, sensitive: bool, local: bool, approved: bool) -> bool
+    ensures { (result ≡ true) ↔ ((committed + amount ≤ 50000) × ((sensitive ≡ true) → local ≡ true) × ((10000 < amount) → approved ≡ true)) }
+{
+    if committed > 50000 { return false; }
+    if amount > 50000 - committed { return false; }
+    if sensitive && !local { return false; }
+    amount <= 10000 || approved
+}

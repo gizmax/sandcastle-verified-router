@@ -4,6 +4,14 @@ An experimental cost router for [Sandcastle](https://github.com/gizmax/Sandcastl
 
 **Verification status** — The Python reference and offline shadow replay work. Six contracts are written in [Rattle](rattle/policy/src/lib.rt). Their proof-enabled build is pending. The project name describes the goal. Do not rely on this prototype for enforcement.
 
+## [Verified Policy Compiler · Czech and English](examples/policies/README.md)
+
+Turn a supported sentence into a reviewable policy, an AnTT theorem and a Rattle function. [Both example specifications passed standalone AnTT checks](examples/policies/check.log). Increasing one limit by a single microdollar made the proof fail. Executable verification is pending.
+
+```sh
+python -m sandcastle_verified.compiler examples/policies/spend.en.txt
+```
+
 ## [Study · When should an AI router decline a request?](study/README.md)
 
 At a five-cent cap, the pilot declined 27 of 343 synthetic pools. The entire price difference disappeared in a control without zero-price options. [Read the method, trade-offs and limits](study/README.md).

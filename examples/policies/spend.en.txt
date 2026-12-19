@@ -1,0 +1,1 @@
+Each agent may spend at most 500 EUR per month. Sensitive data must stay in the EU. Orders above 100 EUR require human approval.

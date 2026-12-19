@@ -1,0 +1,7 @@
+{
+  "approval_above_eur_cents": 10000,
+  "kind": "monthly_spend",
+  "monthly_eur_cents": 50000,
+  "scope": "one agent and month, including outstanding reservations",
+  "sensitive_region": "EU"
+}
