@@ -4,6 +4,12 @@ An experimental cost router for [Sandcastle](https://github.com/gizmax/Sandcastl
 
 **Verification status** — The Python reference and offline shadow replay work. Six contracts are written in [Rattle](rattle/policy/src/lib.rt). Their proof-enabled build is pending. The project name describes the goal. Do not rely on this prototype for enforcement.
 
+## [Study · When should an AI router decline a request?](study/README.md)
+
+At a five-cent cap, the pilot declined 27 of 343 synthetic pools. The entire price difference disappeared in a control without zero-price options. [Read the method, trade-offs and limits](study/README.md).
+
+[![Decision comparison for 343 synthetic model pools](study/decisions.png)](study/README.md)
+
 ## Try a decision
 
 Use Python 3.11+ from the repository root. The reference router has no runtime dependencies.
