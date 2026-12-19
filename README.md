@@ -11,8 +11,13 @@ Use Python 3.11+ from the repository root. The reference router has no runtime d
 ```python
 from sandcastle_verified import Model, Policy, route
 
-policy = Policy(max_cost_micros=50_000, min_quality_ppm=900_000,
-                max_latency_ms=3000, regions=frozenset({"EU"}), sensitive=True)
+policy = Policy(
+    max_cost_micros=50_000,
+    min_quality_ppm=900_000,
+    max_latency_ms=3000,
+    regions=frozenset({"EU"}),
+    sensitive=True,
+)
 models = [
     Model("remote", 10_000, 980_000, 800, "US", True),
     Model("local", 0, 920_000, 1500, "EU", True),
@@ -35,7 +40,7 @@ In a Python environment containing Sandcastle, run `PYTHONPATH=. python examples
 | Both exceed $0.05 | B | Refuse |
 | No cost history | B | Refuse |
 
-These observations apply to the tested [optimizer revision](https://github.com/gizmax/Sandcastle/blob/17600b0/src/sandcastle/engine/optimizer.py) and these exact fixtures. A difference can be intentional. The strict route always minimizes cost, even when the baseline prefers a different objective.
+These observations apply to the tested [optimizer revision](https://github.com/gizmax/Sandcastle/blob/17600b0d9e212afa731187104b897bb42c7a9d34/src/sandcastle/engine/optimizer.py) and these exact fixtures. A difference can be intentional. The strict route always minimizes cost, even when the baseline prefers a different objective.
 
 For opt-in comparisons, put `ShadowMixin` from [shadow.py](sandcastle_verified/shadow.py) before `CostLatencyOptimizer` in a subclass and use that instance in your experiment. Override `observe` to collect comparisons. It captures the enriched pool per async context, rounds conservatively and returns the original decision even if comparison fails. Observation adds latency. The adapter uses the three SLO metrics only. Region and sensitive-data declarations are available in the standalone API. No production workflow is modified.
 
@@ -54,6 +59,8 @@ PYTHONPATH=. python scripts/check_logic.py
 ```
 
 The seeded million-case check compares Python with a sorting oracle. The last command requires rustc and compares 128 decisions with a Rust-compatible translation of the executable logic that removes contracts. Neither check establishes a Rattle proof.
+
+[Initial GitHub Actions run](https://github.com/gizmax/sandcastle-verified-router/actions/runs/50416471048) passed all seven tests and 128 compatibility checks. The million-case run produced 842,717 refusals and zero differences from the oracle. This distribution comes from synthetic boundary cases and does not estimate a real rejection rate.
 
 ### Rattle on x86-64 Linux
 
