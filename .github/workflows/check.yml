@@ -1,0 +1,17 @@
+name: Router checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python-and-rust-compatibility:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/check_logic.py
+      - run: python benchmarks/scenarios.py

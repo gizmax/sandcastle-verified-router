@@ -1,0 +1,20 @@
+#![targets("x86_64-linux")]
+
+/// The host supplies permission and complete, normalized metrics.
+/// A strict price improvement preserves input order on ties.
+#[total]
+pub fn replace(allowed: bool, cost: u64, quality: u64, latency: u64,
+               cap: u64, floor: u64, deadline: u64, best: u64) -> bool
+    ensures permission { result ≡ true → allowed ≡ true }
+    ensures budget { result ≡ true → cost ≤ cap }
+    ensures minimum { result ≡ true → floor ≤ quality }
+    ensures response { result ≡ true → latency ≤ deadline }
+    ensures improvement { result ≡ true → cost < best }
+    ensures complete { allowed ≡ true → cost ≤ cap → floor ≤ quality → latency ≤ deadline → cost < best → result ≡ true }
+{
+    if !allowed { return false; }
+    if cost > cap { return false; }
+    if quality < floor { return false; }
+    if latency > deadline { return false; }
+    cost < best
+}

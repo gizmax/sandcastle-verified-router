@@ -1,0 +1,27 @@
+#![dialect(Rust)]
+
+// Numeric argv protocol. Zero means no eligible candidate, otherwise one-based.
+fn main() -> u8 {
+    let mut values: Vec<u64> = Vec::new();
+    for word in std::env::args().skip(1) {
+        match word.parse::<u64>() {
+            Ok(x) => values.push(x),
+            Err(_) => return 2,
+        }
+    }
+    if values.len() < 3 || (values.len() - 3) % 4 != 0 { return 2; }
+    let mut best = u64::MAX;
+    let mut winner = 0;
+    let mut i = 3;
+    while i < values.len() {
+        let cost = values[i + 1];
+        if policy::replace(values[i] == 1, cost, values[i + 2], values[i + 3],
+                           values[0], values[1], values[2], best) {
+            winner = (i - 3) / 4 + 1;
+            best = cost;
+        }
+        i += 4;
+    }
+    println!("{}", winner);
+    0
+}
